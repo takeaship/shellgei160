@@ -1,0 +1,9 @@
+./README
+./csv/売上 5月.csv
+./csv/売上_4月.csv
+./md/2024.04.19 打合せ.md
+./md/議事録_0412.md
+./pdf/見積書_A社.pdf
+./pdf/見積書_B社.pdf
+./pdf/請求書_C社.pdf
+./png/ロゴ.png

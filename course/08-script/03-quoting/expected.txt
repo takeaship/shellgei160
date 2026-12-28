@@ -1,0 +1,7 @@
+3 1月 売上.csv
+4 2月 売上.csv
+2 議事録.txt
+backup/1月 売上.csv
+backup/2月 売上.csv
+backup/議事録.txt
+shellcheck: 指摘なし

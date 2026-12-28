@@ -1,0 +1,4 @@
+batch.py:9:           if row["status"] == "cancelled":
+batch.py:19:      # 送料は別に集計する
+batch.py:26:      summarize(orders))
+hoge.py:5:     print(i+1)

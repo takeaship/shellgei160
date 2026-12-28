@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# 使い方: bin/verify [--bless] [演習ID...]
+# 全演習（または指定した演習）の solutions/*.sh が expected.txt と一致するか確かめる。
+# --bless: expected.txt がない演習は、最初の解答の出力から作る（内容は必ず目で確認すること）。
+set -uo pipefail
+# shellcheck source=bin/lib.bash
+source "$(dirname "$0")/lib.bash"
+
+bless=0
+[[ ${1-} == --bless ]] && { bless=1; shift; }
+if [[ $# -gt 0 ]]; then
+  exs=(); for id; do exs+=("$(resolve_exercise "$id")") || exit 2; done
+else
+  exs=("$ROOT"/course/*/*/task.md); exs=("${exs[@]%/task.md}")
+fi
+
+fails=0 total=0
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+for ex in "${exs[@]}"; do
+  rel=${ex#"$ROOT"/}
+  sols=("$ex"/solutions/*.sh)
+  [[ -f ${sols[0]} ]] || { echo "SKIP  $rel (解答なし)"; continue; }
+  if [[ ! -f $ex/expected.txt ]]; then
+    if ((bless)); then run_in_sandbox "$ex" "$(cat "${sols[0]}")" >"$ex/expected.txt"; echo "BLESS $rel"
+    else echo "SKIP  $rel (expected.txt なし)"; continue; fi
+  fi
+  for sol in "${sols[@]}"; do
+    total=$((total + 1))
+    if diff -u --label expected --label "${sol##*/}" "$ex/expected.txt" <(run_in_sandbox "$ex" "$(cat "$sol")") >"$log" 2>&1; then
+      echo "ok    $rel/${sol##*/}"
+    else
+      fails=$((fails + 1)); echo "FAIL  $rel/${sol##*/}"; head -20 "$log"
+    fi
+  done
+done
+echo "$((total - fails))/$total passed"
+((fails == 0))

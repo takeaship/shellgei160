@@ -1,0 +1,1 @@
+jq -r 'select(.type == "assistant") | .message.content[] | select(.type == "tool_use" and .name == "Bash") | .input.command | split(" ")[0]' transcript.jsonl | sort | uniq -c | sort -k1,1nr -k2 | sed 's/^ *//'

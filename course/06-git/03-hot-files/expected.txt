@@ -1,0 +1,5 @@
+6 src/kintai/calc.py
+5 src/kintai/io.py
+3 src/kintai/report.py
+3 tests/test_calc.py
+3 tests/test_io.py

@@ -1,0 +1,83 @@
+{
+  "created": 1776300000.12,
+  "duration": 0.48,
+  "exitcode": 1,
+  "root": "/home/dev/kintai",
+  "summary": {
+    "passed": 9,
+    "failed": 1,
+    "skipped": 1,
+    "xfailed": 1,
+    "deselected": 3,
+    "total": 12,
+    "collected": 15
+  },
+  "tests": [
+    {
+      "nodeid": "tests/test_calc.py::test_overtime",
+      "outcome": "passed",
+      "duration": 0.001
+    },
+    {
+      "nodeid": "tests/test_calc.py::test_late_night",
+      "outcome": "passed",
+      "duration": 0.001
+    },
+    {
+      "nodeid": "tests/test_calc.py::test_round_down",
+      "outcome": "passed",
+      "duration": 0.001
+    },
+    {
+      "nodeid": "tests/test_calc.py::test_round_down_boundary",
+      "outcome": "passed",
+      "duration": 0.001
+    },
+    {
+      "nodeid": "tests/test_calc.py::test_holiday_2027",
+      "outcome": "xfailed",
+      "duration": 0.002
+    },
+    {
+      "nodeid": "tests/test_io.py::test_read",
+      "outcome": "passed",
+      "duration": 0.004
+    },
+    {
+      "nodeid": "tests/test_io.py::test_read_sjis",
+      "outcome": "passed",
+      "duration": 0.004
+    },
+    {
+      "nodeid": "tests/test_io.py::test_missing_column",
+      "outcome": "passed",
+      "duration": 0.003
+    },
+    {
+      "nodeid": "tests/test_io.py::test_bom_header",
+      "outcome": "failed",
+      "duration": 0.005,
+      "call": {
+        "longrepr": "KeyError: '社員番号'"
+      }
+    },
+    {
+      "nodeid": "tests/test_io.py::test_skip_blank_lines",
+      "outcome": "passed",
+      "duration": 0.003
+    },
+    {
+      "nodeid": "tests/test_report.py::test_monthly_report",
+      "outcome": "passed",
+      "duration": 0.002
+    },
+    {
+      "nodeid": "tests/test_report.py::test_xlsx_export",
+      "outcome": "skipped",
+      "duration": 0.0,
+      "setup": {
+        "longrepr": "openpyxl がない"
+      }
+    }
+  ]
+}

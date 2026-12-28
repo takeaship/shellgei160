@@ -1,0 +1,5 @@
+.github/workflows/test.yml:11:      # TODO: pip のキャッシュを有効にする
+docs/spec.md:14:TODO: 端数処理の例を追加する
+scripts/export.sh:5:# TODO: 出力先が無いときに作る
+src/kintai/calc.py:4:# TODO: 祝日カレンダーを外部ファイルにする
+src/kintai/io.py:10:    # FIXME: BOM 付き UTF-8 だと先頭の列名がずれる

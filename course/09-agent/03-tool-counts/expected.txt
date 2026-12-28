@@ -1,0 +1,9 @@
+5 pytest
+3 rg
+2 git
+1 cat
+1 chmod
+1 ls
+1 mkdir
+1 python
+1 scripts/export.sh

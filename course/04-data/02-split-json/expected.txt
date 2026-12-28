@@ -1,0 +1,16 @@
+./Apple.json
+./Banana.json
+./Kiwifruit.json
+./Mango.json
+./Orange.json
+./fruits.json
+== Apple.json
+{"Name":"Apple","Price":100,"Quantity":3}
+== Banana.json
+{"Name":"Banana","Price":100,"Quantity":6}
+== Kiwifruit.json
+{"Name":"Kiwifruit","Price":50,"Quantity":40}
+== Mango.json
+{"Name":"Mango","Price":90,"Quantity":100}
+== Orange.json
+{"Name":"Orange","Price":110,"Quantity":15}

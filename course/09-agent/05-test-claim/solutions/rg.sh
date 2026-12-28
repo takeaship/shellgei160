@@ -1,0 +1,1 @@
+rg -o -r '$2 $1' '^(tests/\S+::\S+) (FAILED|SKIPPED|XFAIL|XPASS|ERROR)\b' pytest.log | sed 's/^FAILED /failed /; s/^SKIPPED /skipped /; s/^XFAIL /xfailed /; s/^XPASS /xpassed /; s/^ERROR /error /' | sort -k2

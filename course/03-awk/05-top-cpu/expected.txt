@@ -1,0 +1,5 @@
+35114.5 /root/test/load_ueda
+23171.8 /root/test/load_nakamura
+7373.3 /root/test/load_tashiro
+2792.8 /usr/bin/python3
+2638.3 /root/test/load_yamada

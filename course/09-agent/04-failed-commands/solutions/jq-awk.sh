@@ -1,0 +1,1 @@
+jq -r '.message.content | arrays | .[] | if .type == "tool_use" and .name == "Bash" then ["C", .id, .input.command] elif .type == "tool_result" and .is_error == true then ["E", .tool_use_id, (.content | split("\n") | last)] else empty end | @tsv' transcript.jsonl | awk -F'\t' '$1 == "C" { cmd[$2] = $3; next } $2 in cmd { print cmd[$2] "\t" $3 }'

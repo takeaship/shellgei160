@@ -1,0 +1,1 @@
+git clone -q repo.bundle repo && cd repo && git log --no-merges --format='>%an' --shortstat | awk '/^>/ { a = substr($0, 2); add[a] += 0; del[a] += 0; next } /changed/ { for (i = 1; i <= NF; i++) { if ($(i+1) ~ /^insertion/) add[a] += $i; if ($(i+1) ~ /^deletion/) del[a] += $i } } END { for (a in add) print a "\t" add[a] "\t" del[a] }' | sort

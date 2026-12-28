@@ -1,0 +1,4 @@
+Sato Hanako	69	2
+Suzuki Ichiro	48	5
+Tanaka Ken	31	6
+ci-bot	14	1

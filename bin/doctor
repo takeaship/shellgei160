@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# 教材で使うツールが揃っているか確かめる。足りなければ導入方法を表示する。
+required=(bash rg fd bat eza jq yq mlr sd fzf gawk hyperfine shellcheck delta git iconv file)
+optional=(duckdb claude codex)
+missing=0
+for t in "${required[@]}"; do
+  if command -v "$t" >/dev/null; then printf '  ✅ %s\n' "$t"; else printf '  ❌ %s\n' "$t"; missing=1; fi
+done
+for t in "${optional[@]}"; do
+  command -v "$t" >/dev/null && printf '  ✅ %s\n' "$t" || printf '  ・ %s（任意）\n' "$t"
+done
+if ((missing)); then
+  cat <<'MSG'
+
+足りないツールがあります。次のどれかで揃えてください。
+  Nix:      nix develop            （このリポジトリの flake.nix が全部入れます）
+  それ以外: docs/setup.md を参照（macOS は GNU 版の coreutils なども必要）
+MSG
+  exit 1
+fi
+echo; echo "準備完了です。エージェントに「始めたい」と伝えてください。"

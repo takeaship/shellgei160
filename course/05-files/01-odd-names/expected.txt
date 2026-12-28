@@ -1,0 +1,3 @@
+.
+./important_dir
+./important_dir/impo

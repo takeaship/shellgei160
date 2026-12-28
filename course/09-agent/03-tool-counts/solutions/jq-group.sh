@@ -1,0 +1,1 @@
+jq -rs '[.[] | select(.type == "assistant") | .message.content[] | select(.type == "tool_use" and .name == "Bash") | .input.command | split(" ")[0]] | group_by(.) | map({p: .[0], n: length}) | sort_by(-.n, .p) | .[] | "\(.n) \(.p)"' transcript.jsonl

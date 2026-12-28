@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# 使い方: bin/check [--diff] <演習ID> '<コマンド>'
+#         bin/check [--diff] <演習ID> < 答えを書いたファイル     （複数行の答え）
+# 演習の data/ のコピーでコマンドを実行し、expected.txt と比べる。結果は .progress/log.tsv に記録する。
+# 不一致のときは最初に違う行だけを示す。--diff を付けると期待出力との全差分を出す（答えが見える）。
+set -uo pipefail
+# shellcheck source=bin/lib.bash
+source "$(dirname "$0")/lib.bash"
+
+show_diff=0
+[[ ${1-} == --diff ]] && { show_diff=1; shift; }
+[[ $# -ge 1 ]] || { sed -n '2,5s/^# //p' "$0"; exit 2; }
+ex=$(resolve_exercise "$1") || exit 2
+id=$(basename "$(dirname "$ex")" | cut -c1-2)-$(basename "$ex" | cut -c1-2)
+if [[ $# -ge 2 ]]; then cmd=$2; else cmd=$(cat); fi
+[[ -n $cmd ]] || { echo "コマンドが空です" >&2; exit 2; }
+
+if [[ ! -f $ex/expected.txt ]]; then
+  echo "この演習は自動採点しません。エージェントにレビューを頼んでください。"
+  exit 0
+fi
+
+actual=$(mktemp)
+trap 'rm -f "$actual"' EXIT
+run_in_sandbox "$ex" "$cmd" >"$actual"
+
+# 期待出力を見せずに、最初に食い違う行を説明する
+explain_mismatch() {
+  local -a e a
+  local i
+  mapfile -t e <"$ex/expected.txt"
+  mapfile -t a <"$actual"
+  echo "  行数: 期待 ${#e[@]} 行 / あなた ${#a[@]} 行"
+  for ((i = 0; i < ${#e[@]} || i < ${#a[@]}; i++)); do
+    [[ ${e[i]-$'\x01'} == "${a[i]-$'\x01'}" ]] && continue
+    if ((i >= ${#a[@]})); then
+      echo "  $((i + 1)) 行目: あなたの出力はここで終わっています"
+    elif ((i >= ${#e[@]})); then
+      echo "  $((i + 1)) 行目: 期待より多い行です: ${a[i]}"
+    else
+      echo "  $((i + 1)) 行目が違います。あなたの行: ${a[i]}"
+    fi
+    return
+  done
+  echo "  見た目は同じです。末尾の改行・CR・空白などの見えない文字が違います（cat -A で確かめる）"
+}
+
+mkdir -p "$ROOT/.progress"
+if cmp -s "$ex/expected.txt" "$actual"; then
+  result=pass
+  echo "✅ 正解 ($id)"
+else
+  result=fail
+  echo "❌ 不一致 ($id)"
+  if ((show_diff)); then
+    diff -u --label 期待 --label あなた "$ex/expected.txt" "$actual" | head -60
+  else
+    explain_mismatch
+  fi
+  echo "  試すときは data/ のコピーで: cd \"\$(bin/try $id)\""
+fi
+printf '%s\t%s\t%s\t%s\n' "$(date +%FT%T)" "$id" "$result" "${cmd//$'\n'/⏎}" >>"$ROOT/.progress/log.tsv"
+[[ $result == pass ]]

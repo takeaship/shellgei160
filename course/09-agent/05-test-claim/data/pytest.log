@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0 -- /home/dev/kintai/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/dev/kintai
+configfile: pyproject.toml
+collecting ... collected 15 items / 3 deselected / 12 selected
+
+tests/test_calc.py::test_overtime PASSED                                 [  8%]
+tests/test_calc.py::test_late_night PASSED                               [ 16%]
+tests/test_calc.py::test_round_down PASSED                               [ 25%]
+tests/test_calc.py::test_round_down_boundary PASSED                      [ 33%]
+tests/test_calc.py::test_holiday_2027 XFAIL (2027年の祝日は未登録)       [ 41%]
+tests/test_io.py::test_read PASSED                                       [ 50%]
+tests/test_io.py::test_read_sjis PASSED                                  [ 58%]
+tests/test_io.py::test_missing_column PASSED                             [ 66%]
+tests/test_io.py::test_bom_header FAILED                                 [ 75%]
+tests/test_io.py::test_skip_blank_lines PASSED                           [ 83%]
+tests/test_report.py::test_monthly_report PASSED                         [ 91%]
+tests/test_report.py::test_xlsx_export SKIPPED (openpyxl がない)         [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_bom_header ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-41/test_bom_header0')
+
+    def test_bom_header(tmp_path):
+        p = tmp_path / "bom.csv"
+        p.write_text("社員番号,日付,出勤,退勤\n1001,2026-04-01,09:00,18:30\n", encoding="utf-8-sig")
+>       assert read_attendance(p)[0]["社員番号"] == "1001"
+E       KeyError: '社員番号'
+
+tests/test_io.py:41: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_io.py::test_bom_header - KeyError: '社員番号'
+XFAIL tests/test_calc.py::test_holiday_2027 - 2027年の祝日は未登録
+SKIPPED [1] tests/test_report.py:18: openpyxl がない
+==== 1 failed, 9 passed, 1 skipped, 3 deselected, 1 xfailed in 0.48s =====

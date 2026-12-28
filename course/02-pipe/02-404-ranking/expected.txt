@@ -1,0 +1,5 @@
+17 /favicon.ico
+12 /wp-login.php
+9 /images/banner_summer.jpg
+7 /.env
+5 /api/v1/stock

@@ -1,0 +1,1 @@
+git clone -q repo.bundle repo && cd repo && git log --format='>%an' --numstat | awk -F'\t' '/^>/ { a = substr($0, 2); next } NF == 3 { add[a] += $1; del[a] += $2 } END { for (a in add) print a "\t" add[a] "\t" del[a] }' | sort

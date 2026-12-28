@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# 使い方: cd "$(bin/try <演習ID>)"
+# 演習の data/ を新しい一時ディレクトリへ実体コピーし、そのパスを出力する。
+# data/ の中で直接試すと教材のファイルが変わるので、手で試すときはこのコピーを使う。
+set -euo pipefail
+# shellcheck source=bin/lib.bash
+source "$(dirname "$0")/lib.bash"
+
+[[ $# -eq 1 ]] || { sed -n '2,4s/^# //p' "$0" >&2; exit 2; }
+ex=$(resolve_exercise "$1")
+work=$(mktemp -d "${TMPDIR:-/tmp}/shell-try.XXXXXX")
+[[ -d $ex/data ]] && cp -RL "$ex/data/." "$work/"
+echo "$work"

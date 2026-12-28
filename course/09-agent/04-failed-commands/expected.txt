@@ -1,0 +1,6 @@
+pytest -q tests/test_calc.py	1 failed, 3 passed in 0.08s
+pytest -q tests/test_calc.py	1 failed, 3 passed in 0.07s
+rg -n "round_down(" src	error: unclosed group
+python -m pytest -q	1 failed, 14 passed in 0.41s
+ls out/	ls: cannot access 'out/': No such file or directory
+mkdir -p out && scripts/export.sh sample.csv	/bin/bash: line 1: scripts/export.sh: Permission denied

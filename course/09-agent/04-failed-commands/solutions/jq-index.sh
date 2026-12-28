@@ -1,0 +1,1 @@
+jq -rs '(map(select(.type == "assistant") | .message.content[] | select(.type == "tool_use")) | INDEX(.id)) as $calls | .[] | select(.type == "user") | .message.content | arrays | .[] | select(.type == "tool_result" and .is_error == true) | $calls[.tool_use_id] as $c | select($c.name == "Bash") | [$c.input.command, (.content | split("\n") | last)] | @tsv' transcript.jsonl
